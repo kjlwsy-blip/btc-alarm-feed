@@ -9,5 +9,7 @@ for k,(t,s) in C.items():
   f=B(z);w=d.textlength(l,font=f);assert w<1000,(l,w)
   d.text((540,y),l,font=f,anchor='mm',fill='white',stroke_width=7,stroke_fill=(20,20,20,235));y+=z*1.32
  if s:d.text((540,y-14),s,font=S(40),anchor='mm',fill=(255,240,200),stroke_width=4,stroke_fill=(20,20,20,235))
- if k>8:d.multiline_text((540,1450),CR,font=S(25),anchor='mm',align='center',spacing=8,fill='white',stroke_width=3,stroke_fill=(20,20,20,220))
+ if k>8:
+  d.text((540,1012),'고운사',font=B(42),anchor='mm',fill=(255,235,170),stroke_width=5,stroke_fill=(20,20,20,235));d.polygon([(526,1044),(554,1044),(540,1072)],fill=(255,235,170),outline=(20,20,20))
+ d.multiline_text((540,1450),CR,font=S(25),anchor='mm',align='center',spacing=8,fill='white',stroke_width=3,stroke_fill=(20,20,20,220))
  i.save(f'cap{k}.png')
