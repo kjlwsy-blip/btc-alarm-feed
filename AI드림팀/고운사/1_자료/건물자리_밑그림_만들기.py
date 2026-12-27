@@ -1,4 +1,5 @@
-import math,sys
+import math,sys,random
+random.seed(3)
 from PIL import Image,ImageDraw
 S=.17; WW,HH=1152,2048
 P=lambda x,y:((x-1074)*S,(y-800)*S)   # X=upstream(far), Y=right
@@ -23,7 +24,11 @@ def poly(ps,c,b=0):
 g=6
 for i in range(-22,60):
  for j in range(-28,29):
-  X,Y=i*g,j*g;h=ter(X+3,Y+3);c=(96,128,78) if h-max(0,X)*.05>5 else (196,186,160)
+  X,Y=i*g,j*g;h=ter(X+3,Y+3);c=(70,105,55)
+  px,py=(X+3)/S+1074,(Y+3)/S+800
+  if h-max(0,X)*.05<5:
+   c=(120,150,85)
+   if (840<px<1290 and 600<py<790) or (1270<px<1440 and 715<py<850) or (1340<px<1610 and 1060<py<1120) or (1600<px<1720 and 640<py<730): c=(205,190,155)
   poly([(a,b,ter(a,b)) for a,b in((X,Y),(X+g,Y),(X+g,Y+g),(X,Y+g))],c,-9)
 def strip(pts,w,c):
  pts=[P(*p) for p in pts]
@@ -32,7 +37,7 @@ def strip(pts,w,c):
   for k in range(n):
    s,t=k/n,(k+1)/n;x1,y1,x2,y2=a+(d-a)*s,b+(e-b)*s,a+(d-a)*t,b+(e-b)*t
    poly([(x,y,ter(x,y)+.2) for x,y in((x1+nx,y1+ny),(x2+nx,y2+ny),(x2-nx,y2-ny),(x1-nx,y1-ny))],c,3)
-strip([(250,905),(430,892),(580,850),(700,812),(780,793),(880,800),(1000,845),(1100,842)],2.2,(70,140,210))
+strip([(250,905),(430,892),(580,850),(700,812),(780,793),(880,800),(1000,845),(1100,842)],1.6,(70,140,210))
 strip([(250,1030),(500,970),(780,945),(1000,905),(1090,893),(1230,835),(1330,850),(1398,900),(1360,985),(1250,1015)],2,(228,214,180))
 strip([(1310,615),(1420,560),(1540,540),(1700,460),(1840,385)],1.6,(228,214,180))
 def bld(x,y,w,d,h,col,lift=0,rot=0,k=1):
@@ -60,6 +65,13 @@ bld(1347,544,32,34,3.6,(150,60,160));bld(1350,603,26,10,3,(150,60,160))
 for a,b in[((1310,512),(1385,512)),((1385,512),(1385,605)),((1310,512),(1310,605)),((1310,605),(1335,605)),((1365,605),(1385,605))]:
  p,q=P(*a),P(*b);poly([(*p,ter(*p)),(*q,ter(*q)),(*q,ter(*q)+2),(*p,ter(*p)+2)],(215,200,170),2)
 bld(1295,996,5,5,4,(235,235,235))
+for a,b in [((845,690),(960,752)),((960,752),(1070,760)),((1070,760),(1100,768)),((1190,768),(1225,765)),((1225,765),(1228,825))]:
+ p,q=P(*a),P(*b);poly([(*p,ter(*p)-3.2),(*q,ter(*q)-3.2),(*q,ter(*q)+.3),(*p,ter(*p)+.3)],(150,145,135),1)
+for _ in range(5200):
+ X=random.uniform(-60,330);Y=random.uniform(-150,150)
+ if ter(X,Y)-max(0,X)*.05<5.5+random.random()*2: continue
+ z=ter(X,Y);R=random.uniform(2,3.6);t=random.randint(-14,14);x,y,d=pr((X,Y,z+5))
+ if d>5: Q.append((d-2,(x,y,F*R/d),(52+t,96+t,44+t)))
 im=Image.new('RGB',(WW,HH),(205,225,240));d=ImageDraw.Draw(im)
-for z,p,c in sorted(Q,key=lambda t:-t[0]): d.polygon(p,fill=c)
+for z,p,c in sorted(Q,key=lambda t:-t[0]): (d.ellipse((p[0]-p[2],p[1]-p[2]*1.2,p[0]+p[2],p[1]+p[2]*1.2),fill=c) if isinstance(p,tuple) else d.polygon(p,fill=c))
 im.save(sys.argv[1])
